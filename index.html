@@ -99,9 +99,6 @@ select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .sharerow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .sharerow[hidden]{display:none}
 .sharerow button{font-weight:700;padding:9px 14px}
-#sharex{background:#000;color:#fff;border-color:#555}
-#shareline{background:#06a94d;color:#fff;border:none}
-#shareig{background:linear-gradient(45deg,#f09433,#dc2743 55%,#bc1888);color:#fff;border:none}
 .smallmsg{min-height:1.2em;font-size:.85rem;color:var(--sub)}
 .memogrid input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 </style>
@@ -161,11 +158,7 @@ select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <img id="rosterimg" alt="選定結果の画像" hidden>
     <button id="openimg" hidden>画像を別タブで開く</button>
     <div class="sharerow" id="sharerow">
-      <button id="shareany">📤 画像とリンクを共有</button>
-      <button id="sharecopy">🔗 リンクをコピー</button>
-      <button id="sharex">X</button>
-      <button id="shareline">LINE</button>
-      <button id="shareig">Instagram</button>
+      <button id="shareany">画像とリンクを共有</button>
     </div>
     <div class="memogrid" id="memogrid"></div>
     <div class="passinfo" id="passinfo"></div>
@@ -628,29 +621,6 @@ async function shareImage(){
 const NOSHARE="この環境では画像を直接共有できません。画像を保存してから、各アプリで添付してください";
 document.getElementById("shareany").onclick=async()=>{
   if(!(await shareImage()))document.getElementById("saveimgmsg").textContent=NOSHARE;
-};
-document.getElementById("shareig").onclick=async()=>{
-  // Instagramにはwebからの投稿リンクがないため、共有メニュー（スマホ）から選ぶ
-  if(!(await shareImage()))document.getElementById("saveimgmsg").textContent="Instagramへは、画像を保存してからアプリで投稿してください（スマホでは共有メニューからInstagramを選べます）";
-};
-document.getElementById("sharecopy").onclick=async()=>{
-  const msg=document.getElementById("saveimgmsg");
-    try{await navigator.clipboard.writeText(shareUrl);msg.textContent="リンクをコピーしました："+shareUrl}
-  catch(_){
-    const t=document.createElement("textarea");t.value=shareUrl;document.body.append(t);t.select();
-    let ok=false;try{ok=document.execCommand("copy")}catch(_){}t.remove();
-    msg.textContent=ok?"リンクをコピーしました："+shareUrl:"コピーできませんでした。次のリンクを手動でコピーしてください："+shareUrl;
-  }
-};
-document.getElementById("sharex").onclick=()=>{
-  const u="https://twitter.com/intent/tweet?text="+encodeURIComponent(SHARE_TEXT)+(shareUrl?"&url="+encodeURIComponent(shareUrl):"");
-  window.open(u,"_blank","noopener");
-  document.getElementById("saveimgmsg").textContent="Xの投稿画面を開きました。画像は保存したものを添付してください（スマホは「画像を共有」から直接送れます）";
-};
-document.getElementById("shareline").onclick=()=>{
-  const u="https://line.me/R/msg/text/?"+encodeURIComponent(shareBody());
-  window.open(u,"_blank","noopener");
-  document.getElementById("saveimgmsg").textContent="LINEの送信画面を開きました。画像は保存したものを添付してください（スマホは「画像を共有」から直接送れます）";
 };
 document.getElementById("saveimg").onclick=()=>{
   const msg=document.getElementById("saveimgmsg"),img=document.getElementById("rosterimg");
