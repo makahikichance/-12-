@@ -90,17 +90,22 @@ select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .passinfo{text-align:center;font-weight:700;color:var(--ink);font-size:.95rem}
 .jockeybox{display:grid;gap:8px;padding:12px;border:1px dashed var(--line);border-radius:10px}
 .jockeybox .jtitle{font-weight:700}
+.jreels[hidden]{display:none}
+.jreels{display:flex;gap:.4em;justify-content:center;flex-wrap:nowrap;font-size:clamp(13px,4vw,22px)}
+.jreels .reel{min-width:6.6em}
+.jockeys{display:grid;gap:8px}
+.jcard{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--turf);border-radius:10px;padding:8px 12px}
+.jcard .jn{font-weight:800;font-size:1.05rem}
+.jcard ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;font-size:.88rem}
+.jcard li span{color:var(--sub);margin-right:6px;font-size:.78rem}
+#jockeybtn{background:var(--btn);color:#fff;border:none;font-weight:800;padding:10px 16px}
+#jockeybtn:disabled{opacity:.45;cursor:default}
 .jmode{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem}
 .jmode label{display:flex;align-items:center;gap:6px;cursor:pointer}
 .jmode label:has(input:disabled){opacity:.55;cursor:default}
 .jpanel{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
 .jpanel[hidden]{display:none}
-#jockeydraw{padding:10px 16px;background:var(--btn);color:#fff;border:none;font-weight:800}
-#jockeydraw:disabled{opacity:.45;cursor:default}
 .jockeybox input[type="text"]:disabled{opacity:.7}
-.jrow{display:flex;gap:8px}
-.jrow button{flex:none;white-space:nowrap;background:var(--btn);color:#fff;border:none;font-weight:800}
-.jrow button:disabled{opacity:.45;cursor:default}
 .jockeybox input[type="text"]{flex:1;width:100%;font:inherit;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:0}
 .jockeybox input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 .acebox{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;padding:10px;border:1px dashed var(--line);border-radius:10px}
@@ -112,13 +117,6 @@ select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .sharerow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .sharerow[hidden]{display:none}
 .sharerow button{font-weight:700;padding:9px 14px}
-.adbox{width:100%;display:grid;gap:6px;justify-items:center;margin-top:8px;opacity:.9}
-.adbox .adlabel{font-size:.72rem;color:var(--sub);letter-spacing:.1em}
-.adbox table{width:100%!important;max-width:340px;background:var(--panel);border:1px solid var(--line)!important;border-radius:10px;overflow:hidden}
-.adbox p{color:var(--sub)!important}
-.adbox a{color:var(--turf)}
-.adbox span{color:var(--accent)!important}
-.adbox td:last-child img{border-radius:6px}
 .supportbtn{display:inline-block;padding:9px 18px;border-radius:10px;border:2px solid #d4a017;color:#f6cf5f;font-weight:700;text-decoration:none;background:rgba(212,160,23,.1);line-height:1.2}
 .supportbtn:hover{background:rgba(212,160,23,.22)}
 .supportbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -139,9 +137,9 @@ select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <li>12頭選出後、プレイヤーの総大将お手馬を選択できます（任意）。</li>
       <li>同一競走馬を複数のレース条件で重複して選出することはできません。</li>
       <li>一度パスしたレースはリセットされるまで出ません。</li>
-      <li>騎手の指定は任意で、「1人を指名」か「3人を抽選」を選べます。1人を指名する場合は、「騎手割り当て」を押すと全12部門に反映されます。</li>
-      <li>3人を抽選する場合は、騎手名を3人分入力して抽選すると、1人あたり4部門にランダムで割り当てます。抽選できるのは12頭選出前（1頭もセットしていないとき）か12頭選出後のどちらかで、1回だけです（リセットまで変更できません）。</li>
-      <li>システムやレース結果についてのデータ誤記・未記載等の不備がある場合がありますが、ご容赦ください（パス可能回数を多め設定してありますので、パス等でご対応ください）。</li>
+      <li>騎手の抽選は、ゲーム開始直後または12頭選出後のいずれかの時点で行うことができます。先に騎手を抽選して騎手・コース・馬の相性を考えながら選出する楽しみ方もできます。もちろん、先に12頭を選出したのちに、ジョッキーを抽選するという楽しみ方もできます。</li>
+      <li>「鞍上・武豊」を使用する場合は、全ての鞍上が武豊になりますが、日本ダービー、天皇賞春、ジャパンカップ、有馬記念がルーレットのレース欄から削除されます。</li>
+      <li>システムやレース結果、騎手についてのデータ誤記・未記載等の不備がある場合がありますが、ご容赦ください（パス可能回数を多め設定してありますので、パス等でご対応ください）。</li>
     </ul>
   </details>
   <details class="guide" open>
@@ -189,20 +187,17 @@ select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <div class="jockeybox">
       <div class="jtitle">🏇 騎手の指定（任意）</div>
       <div class="jmode" role="radiogroup" aria-label="騎手の指定方法">
-        <label><input type="radio" name="jmode" value="single" checked> 1人を指名（全12頭）</label>
-        <label><input type="radio" name="jmode" value="draw"> 3人を抽選（1人4頭）</label>
+        <label><input type="radio" name="jmode" value="after" checked> 12頭選出後に抽選する</label>
+        <label><input type="radio" name="jmode" value="before"> ゲーム開始直後に抽選する（馬を選ぶ前）</label>
+        <label><input type="radio" name="jmode" value="yutaka"> 鞍上・武豊</label>
+        <label><input type="radio" name="jmode" value="none"> 騎手を抽選しない</label>
       </div>
-      <div class="jpanel" id="jsingle">
-        <div class="jrow"><input type="text" id="jockeyname" aria-label="指名騎手" maxlength="20" placeholder="騎手名を入力" autocomplete="off"><button type="button" id="jockeyset" disabled>騎手割り当て</button></div>
+      <div class="jpanel" id="jroulette">
+        <button type="button" id="jockeybtn" disabled>騎手を抽選</button>
+        <div class="jreels" id="jreels"><div class="reel" id="jr0"><span>????</span></div><div class="reel" id="jr1"><span>????</span></div><div class="reel" id="jr2"><span>????</span></div></div>
+        <div id="rmsg" class="smallmsg" role="status" aria-live="polite"></div>
+        <div id="jockeys" class="jockeys"></div>
       </div>
-      <div class="jpanel" id="jdraw" hidden>
-        <input type="text" class="jdname" aria-label="抽選する騎手1人目" maxlength="20" placeholder="騎手名（1人目）" autocomplete="off">
-        <input type="text" class="jdname" aria-label="抽選する騎手2人目" maxlength="20" placeholder="騎手名（2人目）" autocomplete="off">
-        <input type="text" class="jdname" aria-label="抽選する騎手3人目" maxlength="20" placeholder="騎手名（3人目）" autocomplete="off">
-        <button type="button" id="jockeydraw" disabled>騎手を抽選</button>
-        <div id="drawmsg" class="smallmsg" role="status" aria-live="polite"></div>
-      </div>
-      <div id="jockeymsg" class="smallmsg" role="status" aria-live="polite"></div>
     </div>
     <div class="acebox" id="acebox">
       <label class="setting">★ お手馬の総大将 <select id="acesel" aria-label="お手馬の総大将"></select></label>
@@ -213,11 +208,6 @@ select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <div class="hhead"><span>履歴</span></div>
     <div id="hist"></div>
   </div>
-  <aside class="adbox" aria-label="広告">
-    <div class="adlabel">広告（PR）</div>
-<table cellpadding="0" cellspacing="0" border="0" style=" border:1px solid #ccc; width:300px;"><tbody><tr style="border-style:none;"><td style="font-size:12px; vertical-align:middle; border-style:none; padding:10px;"><p style="padding:0; margin:0;"><a href="https://rpx.a8.net/svt/ejp?a8mat=4BIINV+51L8AA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00un424.2bo118c0.g00un424.2bo12fad%2Fa26120492846_4BIINV_51L8AA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fshizuya%252F22334%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fshizuya%252Fi%252F10005862%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283" rel="nofollow">サラブレッドコレクション 復刻マスコットボールチェーン 有馬記念 デアリングタクト コントレイル 競馬 競走馬 ダービー ぬいぐるみ JRA 名馬 ゴールドシップ サラブレッド コレクション グッズ ゴールドシップ 引退馬 安田記念</a></p><p style="color:#666; margin-top:5px; line-height:1.5;">価格:<span style="font-size:14px; color:#C00; font-weight:bold;">2680円〜</span><br><span style="font-size:10px; font-weight:normal;">(2026/12/4 15:41時点)</span></p></td><td style="vertical-align:top; border-style:none; padding:10px; width:44px;"><a href="https://rpx.a8.net/svt/ejp?a8mat=4BIINV+51L8AA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00un424.2bo118c0.g00un424.2bo12fad%2Fa26120492846_4BIINV_51L8AA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fshizuya%252F22334%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fshizuya%252Fi%252F10005862%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283" rel="nofollow"><img style="max-width: initial;" border="0" alt="" src="https://thumbnail.image.rakuten.co.jp/@0_mall/shizuya/cabinet/12657308/imgrc0122546479.jpg?_ex=64x64"></a></td></tr></tbody></table>
-<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIINV+51L8AA+2HOM+BWGDT" alt="">
-  </aside>
 </main>
 <script>
 const YEARS=[];for(let y=1984;y<=2026;y++)YEARS.push(String(y));
@@ -246,6 +236,7 @@ let yMin=1984,yMax=2026;
 const inRange=p=>+p[0]>=yMin&&+p[0]<=yMax;
 let spinCount=0,dirtPos=0;
 const passedRaces=new Set(); // パスしたレース（リセットまで出さない）
+const YUTAKA_OUT=new Set(["日本ダービー","天皇賞（春）","ジャパンC","有馬記念"]); // 鞍上・武豊では出ない
 // リセットからリセットまでの出現上限：高松宮記念+スプリンターズSは合計3回、ダートG1は4回
 const isSprint=p=>p[1]==="高松宮記念"||p[1]==="スプリンターズS";
 const SPRINT_MAX=3,DIRT_MAX=4;
@@ -255,7 +246,7 @@ function nextPair(){
   if(i===0)dirtPos=Math.floor(Math.random()*12);
   spinCount++;
   const inR=PAIRS.filter(inRange);
-  const avail=inR.filter(p=>!passedRaces.has(p[1]));
+  const avail=inR.filter(p=>!passedRaces.has(p[1])&&!(jockeyMode==="yutaka"&&YUTAKA_OUT.has(p[1])));
   const base=avail.length?avail:inR;
   let pool=base.filter(p=>!(isSprint(p)&&sprintCount>=SPRINT_MAX)&&!(isDirt(p)&&dirtCount>=DIRT_MAX));
   if(!pool.length)pool=base;
@@ -291,6 +282,7 @@ function spinReel(el,pool,stopAfter,final){
 }
 const passBtn=document.getElementById("pass"),passSel=document.getElementById("passmax"),passReset=document.getElementById("passreset");
 let records=[],current=null,nextId=0,passMax=3,passLeft=3,passUsed=0,spinning=false;
+let jockeyAssign=null,jSpinning=false,jockeyMode="after"; // jockeyMode: after=12頭選出後 / before=ゲーム開始直後（馬を選ぶ前） / yutaka=鞍上・武豊 / draw=3人記名抽選
 for(let n=1;n<=10;n++){const o=document.createElement("option");o.value=n;o.textContent=n+"回";if(n===passMax)o.selected=true;passSel.append(o)}
 
 // 結果が出たら「1頭セット」か「パス」を決めるまで次を回せない。
@@ -303,7 +295,9 @@ function canSetAny(){
   if(!hs)return freeCat; // 馬名データなし：直接入力でセットできる
   return freeCat&&hs.some(([k,n])=>!used.has(n));
 }
+const needJockey=()=>jockeyMode==="before"&&!jockeyAssign;
 function canSpin(){
+  if(needJockey())return false;
   if(!current)return true;
   if(current.set||current.passed)return true;
   return !canSetAny()&&passLeft<=0;
@@ -316,6 +310,7 @@ function updatePass(){
   btn.disabled=spinning||!canSpin();
   const hint=document.getElementById("hint");
   if(spinning||canSpin()){hint.hidden=true}
+  else if(needJockey()){hint.hidden=false;hint.textContent="先に騎手を抽選してください（お手馬ルーレットはその後に回せます）"}
   else{
     hint.hidden=false;
     hint.textContent=canSetAny()
@@ -418,9 +413,10 @@ function renderHist(){
 }
 async function doSpin(){
   spinning=true;btn.disabled=true;passBtn.disabled=true;res.textContent="";linksEl.innerHTML="";hideSet();
+  refreshJockey();refreshModes(); // 1回目のルーレットを回した時点で、騎手の方式を固定する
   const k=reduce?0.1:1;
   const [fy,fg]=nextPair();
-  const [y,g]=await Promise.all([spinReel(r1,YEARS.filter(v=>+v>=yMin&&+v<=yMax),2000*k,fy),spinReel(r2,G1,3200*k,fg)]);
+  const [y,g]=await Promise.all([spinReel(r1,YEARS.filter(v=>+v>=yMin&&+v<=yMax),2000*k,fy),spinReel(r2,G1.filter(g=>!(jockeyMode==="yutaka"&&YUTAKA_OUT.has(g))),3200*k,fg)]);
   const e={id:nextId++,y,g};
   records.push(e);current=e;
   spinning=false;
@@ -465,7 +461,8 @@ function refreshAce(){
     const o=document.createElement("option");o.value=n;o.textContent=v+"（"+n+"）";sel.append(o);
   }
   sel.disabled=!ok;sel.value=ace;
-  if(typeof refreshDraw==="function")refreshDraw();
+  if(typeof refreshModes==="function")refreshModes();
+  if(typeof refreshJockey==="function"&&typeof JOCKEYS!=="undefined")refreshJockey();
   msg.textContent=ace?"総大将："+(memo[ace]||"").trim()+"（"+ace+"）":(ok?"12頭が決まりました。総大将を1頭選んでください":"");
   for(const [n,nmEl,lab] of memoLabels){
     const on=n===ace;lab.classList.toggle("ace",on);
@@ -495,90 +492,127 @@ yminSel.value=String(yMin);ymaxSel.value=String(yMax);
 yminSel.onchange=()=>{yMin=+yminSel.value;if(yMin>yMax){yMax=yMin;ymaxSel.value=String(yMax)}};
 ymaxSel.onchange=()=>{yMax=+ymaxSel.value;if(yMax<yMin){yMin=yMax;yminSel.value=String(yMin)}};
 
-// ---- 指名騎手（名前を入力して1人だけ指名） ----
-const JOCKEY_KEY="g1slot-jockey-name";
-const jockeyInput=document.getElementById("jockeyname");
-const jockeySetBtn=document.getElementById("jockeyset"),jockeyMsg=document.getElementById("jockeymsg");
-var assignedJockey=""; // 「騎手割り当て」で反映した騎手名
-try{assignedJockey=localStorage.getItem(JOCKEY_KEY)||""}catch(_){}
-jockeyInput.value=assignedJockey;
-function saveJockey(){try{if(assignedJockey)localStorage.setItem(JOCKEY_KEY,assignedJockey);else localStorage.removeItem(JOCKEY_KEY)}catch(_){}}
-// 入力内容が反映済みの名前と違うときだけ押せる（空欄で押すと解除）
-function refreshJockeyBtn(){jockeySetBtn.disabled=jockeyInput.value.trim()===assignedJockey}
-function assignJockey(){
-  const v=jockeyInput.value.trim();
-  if(v===assignedJockey)return;
-  assignedJockey=v;saveJockey();refreshJockeyBtn();refreshAce();
-  jockeyMsg.textContent=v?"全12部門に"+v+"騎手を割り当てました":"騎手の割り当てを解除しました";
-}
-jockeyInput.addEventListener("input",()=>{jockeyMsg.textContent="";refreshJockeyBtn()});
-jockeyInput.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing)assignJockey()});
-jockeySetBtn.onclick=assignJockey;
-// ---- 3人の騎手を抽選（1人4部門） ----
-const DRAW_KEY="g1slot-jockey-draw3",MODE_KEY="g1slot-jockey-method";
-var jockeyMode="single",drawResult=null; // drawResult: {names:[3人], map:{部門:騎手名}}
-const drawInputs=[...document.querySelectorAll(".jdname")];
-const drawBtn=document.getElementById("jockeydraw"),drawMsg=document.getElementById("drawmsg");
+const MODE_KEY="g1slot-jockey-method";
 const modeRadios=[...document.querySelectorAll('input[name="jmode"]')];
 try{
-  const v=JSON.parse(localStorage.getItem(DRAW_KEY)||"null");
-  if(v&&Array.isArray(v.names)&&v.names.length===3&&v.map)drawResult=v;
-  if(drawResult||localStorage.getItem(MODE_KEY)==="draw")jockeyMode="draw";
+  const m=localStorage.getItem(MODE_KEY);
+  if(["after","before","yutaka","none"].includes(m))jockeyMode=m;
 }catch(_){}
-if(drawResult)drawInputs.forEach((inp,i)=>{inp.value=drawResult.names[i]});
-function saveDraw(){try{if(drawResult)localStorage.setItem(DRAW_KEY,JSON.stringify(drawResult));else localStorage.removeItem(DRAW_KEY);localStorage.setItem(MODE_KEY,jockeyMode)}catch(_){}}
+function saveMode(){try{localStorage.setItem(MODE_KEY,jockeyMode)}catch(_){}}
+// ---- 騎手の割り当て（12頭そろったら、3人の騎手に4頭ずつランダムに割り当てる） ----
+const JOCKEYS={"S":["武豊","横山典弘","岡部幸雄","福永祐一","蛯名正義","安藤勝己","川田将雅","的場均","田原成貴","C.ルメール","Cスミヨン","R.ムーア","O.ペリエ","F.デットーリ"],"A":["戸崎圭太","松山弘平","四位洋文","池添謙一","岩田康誠","南井克巳","柴田善臣","内田博幸","藤田伸二","幸英明","吉田豊","松永幹夫","横山武史","横山和生","角田晃一","坂井瑠星","岩田望来","和田竜二","田中勝春","中舘英二","佐藤哲三","M.デムーロ","C.デムーロ"],"B":["浜中俊","北村友一","三浦皇成","田辺裕信","北村宏司","吉田隼人","藤岡佑介","藤岡康太","秋山真一郎","熊沢重文","小島太","西村淳也","勝浦正樹","松岡正海","石橋脩","小牧太","津村明秀","丹内祐次","渡辺薫彦","酒井学","武幸四郎","鮫島克駿","団野大成","荻野極","斎藤新","佐々木大輔"],"C":["杉原誠人","丸山元気","武士沢友治","藤田奈々子","今村聖菜","田口寛太","須貝尚介","吉村誠之助","大野拓弥","小林美駒","江田照男","古川吉洋","藤懸貴志","河田原菜奈","古川奈穂"]};
+// 組み合わせと出現率（合計100%）
+const JCOMBOS=[
+  {g:["S","A","B"],w:40},
+  {g:["A","A","A"],w:30},
+  {g:["S","S","C"],w:20},
+  {g:["A","A","C"],w:5},
+  {g:["S","S","S"],w:5}
+];
+function pickCombo(){let x=Math.random()*JCOMBOS.reduce((a,c)=>a+c.w,0);for(const c of JCOMBOS){if((x-=c.w)<0)return c.g}return JCOMBOS[0].g}
+const isForeign=n=>/^[A-Za-z]/.test(n); // 外国人騎手（カタカナ表記＋頭文字）。1人まで
+function pickJockeys(){
+  // 組み合わせを先に決める：5%でS群3名、残り95%は3通りから等確率
+  const combo=pickCombo();
+  for(let t=0;t<5000;t++){
+    const chosen=[];
+    for(const g of combo){
+      const cand=JOCKEYS[g].filter(n=>!chosen.some(c=>c.name===n));
+      chosen.push({group:g,name:pick(cand)});
+    }
+    if(chosen.filter(c=>isForeign(c.name)).length>1)continue; // 外国人は1人まで（条件を満たすまで同じ組み合わせ内で引き直す）
+    // 12部門をシャッフルして4頭ずつ割り当てる
+    const cats=CATS.map(c=>c[0]);
+    for(let i=cats.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cats[i],cats[j]]=[cats[j],cats[i]]}
+    for(let i=chosen.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[chosen[i],chosen[j]]=[chosen[j],chosen[i]]}
+    chosen.forEach((c,i)=>{c.cats=cats.slice(i*4,i*4+4)});
+    return chosen;
+  }
+  return null;
+}
+const JKEY="g1slot-jockeys";
+const yutakaAssign=()=>[{group:"S",name:"武豊",cats:CATS.map(c=>c[0])}];
+const gameStarted=()=>spinning||records.length>0||(jockeyMode!=="yutaka"&&!!jockeyAssign)||CATS.some(([n])=>(memo[n]||"").trim());
+try{const v=JSON.parse(localStorage.getItem(JKEY)||"null");if((jockeyMode==="before"||jockeyMode==="after")&&Array.isArray(v)&&v.length===3)jockeyAssign=v}catch(_){}
+if(jockeyMode==="yutaka")jockeyAssign=yutakaAssign();
+function saveJockeys(){try{if(jockeyAssign&&jockeyMode!=="yutaka")localStorage.setItem(JKEY,JSON.stringify(jockeyAssign));else localStorage.removeItem(JKEY)}catch(_){}}
+// 方式の切り替えができるか（抽選済み・ゲーム開始後は固定）
+function radioLocked(v){
+  if((jockeyAssign&&jockeyMode!=="yutaka")||spinning||jSpinning)return true;
+  if(jockeyMode==="before"||jockeyMode==="yutaka")return gameStarted();
+  return (v==="before"||v==="yutaka")&&gameStarted();
+}
+function refreshJockey(){
+  const btn=document.getElementById("jockeybtn"),box=document.getElementById("jockeys"),msg=document.getElementById("rmsg");
+  if(!btn||jSpinning)return; // 抽選中は表示を触らない
+  const ok=allFilled();
+  if(!ok&&jockeyAssign&&jockeyMode==="after"){jockeyAssign=null;saveJockeys()}
+  const drawMode=jockeyMode==="before"||jockeyMode==="after"; // 抽選する方式
+  btn.hidden=!drawMode;document.getElementById("jreels").hidden=!drawMode;
+  btn.disabled=jockeyMode==="before"?!!jockeyAssign:(!ok||!!jockeyAssign);
+  for(let i=0;i<3;i++)document.getElementById("jr"+i).firstElementChild.textContent=(drawMode&&jockeyAssign&&jockeyAssign[i])?jockeyAssign[i].name:"????";
+  box.innerHTML="";
+  if(jockeyMode==="none"){msg.textContent="騎手は抽選しません";return}
+  if(!jockeyAssign){
+    msg.textContent=jockeyMode==="before"
+      ?"ゲーム開始直後に騎手を抽選してください（抽選するまで馬のルーレットは回せません・1回だけ・リセットまで変更できません）"
+      :(ok?"12頭が決まりました。騎手を抽選できます（抽選は1回だけ・リセットまで変更できません）":"12頭そろうと、3人の騎手を抽選できます");
+    return}
+  msg.textContent=jockeyMode==="yutaka"?"鞍上・武豊：すべての鞍上が武豊です（日本ダービー・天皇賞（春）・ジャパンC・有馬記念はルーレットに出ません）":"騎手が決まりました（リセットまで変更できません）";
+  for(const j of jockeyAssign){
+    const card=document.createElement("div");card.className="jcard";
+    const h=document.createElement("div");
+    const n=document.createElement("span");n.className="jn";n.textContent=j.name;
+    h.append(n);card.append(h);
+    const ul=document.createElement("ul");
+    for(const c of j.cats){const li=document.createElement("li");const s=document.createElement("span");s.textContent=c;li.append(s,(memo[c]||"").trim());ul.append(li)}
+    card.append(ul);box.append(card);
+  }
+}
+document.getElementById("jockeybtn").onclick=async()=>{
+  if(jockeyAssign||jSpinning)return;
+  if(jockeyMode!=="before"&&jockeyMode!=="after")return;
+  if(jockeyMode==="after"&&!allFilled())return;
+  const r=pickJockeys(); // 結果（条件を満たす組み合わせ）を先に決め、リールをその結果で止める
+  if(!r){document.getElementById("rmsg").textContent="抽選に失敗しました。もう一度押してください";return}
+  jSpinning=true;
+  const btn=document.getElementById("jockeybtn");btn.disabled=true;
+  document.getElementById("jockeys").innerHTML="";
+  document.getElementById("rmsg").textContent="抽選中…";
+  const pool=Object.values(JOCKEYS).flat();
+  const k=reduce?0.1:1;
+  await Promise.all(r.map((j,i)=>spinReel(document.getElementById("jr"+i),pool,(1800+i*1100)*k,j.name)));
+  jSpinning=false;
+  jockeyAssign=r;saveJockeys();refreshJockey();refreshAce();updatePass();
+};
 // 部門ごとの騎手名（表示と保存画像で共通）
 function jockeyFor(cat){
-  if(jockeyMode==="draw")return drawResult?drawResult.map[cat]||"":"";
-  return assignedJockey||"";
+  if(jockeyMode==="none")return "";
+  const j=jockeyAssign&&jockeyAssign.find(x=>x.cats.includes(cat));return j?j.name:"";
 }
-const filledCount=()=>CATS.filter(([n])=>(memo[n]||"").trim()).length;
-const canDrawNow=()=>filledCount()===0||allFilled(); // 12頭選出前か、12頭選出後だけ
-function drawError(){
-  const names=drawInputs.map(i=>i.value.trim());
-  if(names.some(n=>!n))return "騎手名を3人分入力してください";
-  if(new Set(names.map(n=>n.replace(/\s/g,""))).size<3)return "3人は別々の騎手名にしてください";
-  return "";
+function refreshModes(){
+  if(!modeRadios.length)return;
+  modeRadios.forEach(r=>{r.checked=r.value===jockeyMode;r.disabled=radioLocked(r.value)});
+  document.getElementById("jroulette").hidden=!["after","before","yutaka","none"].includes(jockeyMode);
 }
-function refreshDraw(){
-  if(!drawBtn)return;
-  modeRadios.forEach(r=>{r.checked=r.value===jockeyMode;r.disabled=!!drawResult});
-  document.getElementById("jsingle").hidden=jockeyMode!=="single";
-  document.getElementById("jdraw").hidden=jockeyMode!=="draw";
-  drawInputs.forEach(i=>i.disabled=!!drawResult);
-  const err=drawError(),ok=canDrawNow();
-  drawBtn.disabled=!!drawResult||!ok||!!err;
-  drawMsg.textContent=drawResult?"抽選済みです（リセットまで変更できません）"
-    :!ok?"選出の途中は抽選できません。12頭そろうと抽選できます（現在"+filledCount()+"頭）"
-    :(err||"抽選できます（1回だけ）");
-}
-drawInputs.forEach(i=>i.addEventListener("input",refreshDraw));
 modeRadios.forEach(r=>{r.onchange=()=>{
-  if(drawResult)return;
-  jockeyMode=r.value;jockeyMsg.textContent="";saveDraw();refreshAce();
+  if(radioLocked(r.value)){refreshModes();return}
+  jockeyMode=r.value;
+  jockeyAssign=jockeyMode==="yutaka"?yutakaAssign():null;saveJockeys();saveMode();
+  refreshAce();updatePass();
 }});
-drawBtn.onclick=()=>{
-  if(drawResult||!canDrawNow()||drawError())return;
-  const names=drawInputs.map(i=>i.value.trim());
-  const cats=CATS.map(c=>c[0]);
-  for(let i=cats.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cats[i],cats[j]]=[cats[j],cats[i]]}
-  const map={};cats.forEach((c,i)=>{map[c]=names[Math.floor(i/4)]});
-  drawResult={names,map};saveDraw();refreshAce();
-};
-// 旧バージョン（抽選方式）の保存データを消す
-try{localStorage.removeItem("g1slot-jockeys");localStorage.removeItem("g1slot-jmode")}catch(_){}
 document.getElementById("acesel").onchange=e=>{ace=e.target.value;saveAce();refreshAce()};
-refreshAce();refreshJockeyBtn();updatePass();
+refreshAce();updatePass();
 
 // ---- リセット（履歴・馬名・回転状態をまとめて初期化） ----
 document.getElementById("resetall").onclick=()=>{
-  if(spinning)return;
+  if(spinning||jSpinning)return;
   records=[];nextId=0;spinCount=0;sprintCount=0;dirtCount=0;passUsed=0;passedRaces.clear();
   passLeft=passMax;
   r1.firstElementChild.textContent="????";
   r2.firstElementChild.textContent="????";
   clearCurrent();renderHist();
-  memo={};ace="";saveAce();jockeyInput.value="";assignedJockey="";saveJockey();refreshJockeyBtn();jockeyMode="single";drawResult=null;drawInputs.forEach(i=>i.value="");saveDraw();jockeyMsg.textContent="";refreshAce();memoInputs.forEach(([,i])=>i.value="");saveMemo();
+  memo={};ace="";saveAce();jockeyMode="after";jockeyAssign=null;saveJockeys();saveMode();refreshAce();memoInputs.forEach(([,i])=>i.value="");saveMemo();
   // 保存用の画像プレビューと、そのメッセージ・ボタンも消す
   const img=document.getElementById("rosterimg");
   if(img.dataset.url){try{URL.revokeObjectURL(img.dataset.url)}catch(_){}img.dataset.url=""}
@@ -593,7 +627,9 @@ document.getElementById("resetall").onclick=()=>{
 function drawRoster(){
   const FONT='"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif';
   const S=2,W=720,PAD=32,ROW=52,HEAD=96,FOOT=44;
-  const H=HEAD+CATS.length*ROW+FOOT+PAD;
+  const rolMode=jockeyAssign&&(jockeyMode==="before"||jockeyMode==="after"),yutMode=jockeyAssign&&jockeyMode==="yutaka";
+  const JH=rolMode?44+jockeyAssign.length*64:(yutMode?40:0);
+  const H=HEAD+CATS.length*ROW+FOOT+PAD+JH;
   const cv=document.createElement("canvas");cv.width=W*S;cv.height=H*S;
   const c=cv.getContext("2d");c.scale(S,S);
   c.fillStyle="#eef0e6";c.fillRect(0,0,W,H);
@@ -627,6 +663,24 @@ function drawRoster(){
     c.fillText(t,NX,y+(ROW-6)/2);
     if(isAce){c.textAlign="right";c.fillStyle="#b8860b";c.font="800 18px "+FONT;c.fillText("★ 総大将",W-PAD-14,y+(ROW-6)/2);c.textAlign="left"}
   });
+  if(yutMode){
+    const y=HEAD+PAD/2+CATS.length*ROW+10;
+    c.textAlign="left";c.fillStyle="#17301f";c.font="800 18px "+FONT;c.fillText("騎手：武豊（鞍上・武豊・全12頭）",PAD,y+14);
+  }else if(rolMode){
+    let y=HEAD+PAD/2+CATS.length*ROW+10;
+    c.textAlign="left";c.fillStyle="#17301f";c.font="800 18px "+FONT;c.fillText("騎手の抽選（1人4頭）",PAD,y+10);
+    y+=30;
+    jockeyAssign.forEach(j=>{
+      c.fillStyle="#f3f5ea";c.fillRect(PAD,y,W-PAD*2,58);
+      c.fillStyle="#1f6b3a";c.fillRect(PAD,y,6,58);
+      c.textAlign="left";c.font="800 20px "+FONT;c.fillStyle="#17301f";c.fillText(j.name,PAD+20,y+16);
+      let t=j.cats.map(k=>(memo[k]||"").trim()).filter(Boolean).join("・")||"（馬は未選出）",fs=16;
+      c.font="600 "+fs+"px "+FONT;
+      while(c.measureText(t).width>W-PAD*2-40&&fs>10){fs--;c.font="600 "+fs+"px "+FONT}
+      c.fillStyle="#17301f";c.fillText(t,PAD+20,y+41);
+      y+=64;
+    });
+  }
   return cv;
 }
 let lastBlob=null;
