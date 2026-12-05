@@ -49,6 +49,7 @@ main>*{min-width:0;max-width:100%}
 .reel.lrun span{filter:none;opacity:1;color:#ffd23f}
 .reel.lhit{border-color:#ffd23f;animation:lpulse .6s ease-in-out infinite alternate}
 .reel.lhit span{filter:drop-shadow(0 0 6px rgba(255,210,63,.85));background:linear-gradient(90deg,#fff3b0,#ffd23f,#ff7a59,#ffd23f,#fff3b0);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lshine 1.1s linear infinite}
+.ver{width:100%;text-align:center;color:var(--sub);font-size:.7rem;opacity:.7}
 .legendbanner{font-weight:900;font-size:clamp(1rem,4.6vw,1.5rem);text-align:center;letter-spacing:.06em;background:linear-gradient(90deg,#fff3b0,#ffd23f,#ff7a59,#ff4d6d,#ffd23f,#fff3b0);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lshine 1.3s linear infinite,lpop .5s cubic-bezier(.2,1.6,.4,1)}
 .legendbanner[hidden]{display:none}
 #result.legendres{background:linear-gradient(90deg,#fff3b0,#ffd23f,#ff7a59,#ffd23f,#fff3b0);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lshine 1.4s linear infinite}
@@ -241,6 +242,7 @@ select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <div class="hhead"><span>履歴</span></div>
     <div id="hist"></div>
   </div>
+  <div class="ver">版：12/5 23:20（馬券・大当たり1回制限）</div>
 </main>
 <script>
 const YEARS=[];for(let y=1984;y<=2026;y++)YEARS.push(String(y));
