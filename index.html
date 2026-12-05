@@ -500,13 +500,16 @@ function legendBurst(n,flash){
   }
 }
 // 大当たりにするか決める（セットできる馬・空き部門があるレジェンドだけが対象）
+let legendDone=false; // リセットからリセットの間に大当たりは1回だけ
 function legendPick(){
+  if(legendDone&&!LEGEND_FORCE)return null;
   const used=new Set(CATS.map(c=>(memo[c[0]]||"").trim()).filter(Boolean));
   const ok=LEGENDS.filter(L=>L.horses.some(h=>!used.has(h)));
   if(!ok.length||!CATS.some(c=>!(memo[c[0]]||"").trim()))return null;
   return (LEGEND_FORCE||Math.random()<LEGEND_RATE)?pick(ok):null;
 }
 async function legendSpin(L){
+  legendDone=true;
   const k=reduce?0.15:1;
   const yrs=YEARS.filter(v=>+v>=yMin&&+v<=yMax);
   const g1=G1.filter(g=>!(jockeyMode==="yutaka"&&YUTAKA_OUT.has(g)));
@@ -736,6 +739,7 @@ refreshAce();updatePass();
 // ---- リセット（履歴・馬名・回転状態をまとめて初期化） ----
 document.getElementById("resetall").onclick=()=>{
   if(spinning||jSpinning)return;
+  legendDone=false;
   records=[];nextId=0;spinCount=0;sprintCount=0;dirtCount=0;passUsed=0;passedRaces.clear();
   passLeft=passMax;
   resetLegendUi();
