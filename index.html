@@ -151,6 +151,10 @@ select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .supportbtn{display:inline-block;padding:9px 18px;border-radius:10px;border:2px solid #d4a017;color:#f6cf5f;font-weight:700;text-decoration:none;background:rgba(212,160,23,.1);line-height:1.2}
 .supportbtn:hover{background:rgba(212,160,23,.22)}
 .supportbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.adbox{width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;overflow:hidden}
+.adbox a{display:block;max-width:100%}
+.adbox a img{max-width:100%;height:auto;display:block}
+.adbox>img[width="1"]{position:absolute}
 .smallmsg{min-height:1.2em;font-size:.85rem;color:var(--sub)}
 .memogrid input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 </style>
@@ -241,6 +245,10 @@ select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <div class="hist" id="histbox">
     <div class="hhead"><span>履歴</span></div>
     <div id="hist"></div>
+  </div>
+  <div class="adbox" aria-label="広告">
+    <a href="https://px.a8.net/svt/ejp?a8mat=4BIINV+633JEA+47AY+6DC69" rel="nofollow sponsored noopener" target="_blank"><img border="0" width="728" height="90" alt="広告" src="https://www25.a8.net/svt/bgt?aid=261204475368&wid=001&eno=01&mid=s00000019609001070000&mc=1"></a>
+    <img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BIINV+633JEA+47AY+6DC69" alt="">
   </div>
   <div class="ver">版：12/5 23:20（馬券・大当たり1回制限）</div>
 </main>
@@ -634,7 +642,7 @@ try{
 }catch(_){}
 function saveMode(){try{localStorage.setItem(MODE_KEY,jockeyMode)}catch(_){}}
 // ---- 騎手の割り当て（12頭そろったら、3人の騎手に4頭ずつランダムに割り当てる） ----
-const JOCKEYS={"S":["武豊","横山典弘","岡部幸雄","福永祐一","蛯名正義","安藤勝己","川田将雅","的場均","田原成貴","C.ルメール","Cスミヨン","R.ムーア","O.ペリエ","F.デットーリ"],"A":["戸崎圭太","松山弘平","四位洋文","池添謙一","岩田康誠","南井克巳","柴田善臣","内田博幸","藤田伸二","幸英明","吉田豊","松永幹夫","横山武史","横山和生","角田晃一","坂井瑠星","岩田望来","和田竜二","田中勝春","中舘英二","佐藤哲三","M.デムーロ","C.デムーロ"],"B":["浜中俊","北村友一","三浦皇成","田辺裕信","北村宏司","吉田隼人","藤岡佑介","藤岡康太","秋山真一郎","熊沢重文","小島太","西村淳也","勝浦正樹","松岡正海","石橋脩","小牧太","津村明秀","丹内祐次","渡辺薫彦","酒井学","武幸四郎","鮫島克駿","団野大成","荻野極","斎藤新","佐々木大輔"],"C":["杉原誠人","丸山元気","武士沢友治","藤田奈々子","今村聖菜","田口寛太","須貝尚介","吉村誠之助","大野拓弥","小林美駒","江田照男","古川吉洋","藤懸貴志","河田原菜奈","古川奈穂"]};
+const JOCKEYS={"S":["武豊","横山典弘","岡部幸雄","福永祐一","蛯名正義","安藤勝己","川田将雅","的場均","田原成貴","C.ルメール","C.スミヨン","R.ムーア","O.ペリエ","F.デットーリ"],"A":["戸崎圭太","松山弘平","四位洋文","池添謙一","岩田康誠","南井克巳","柴田善臣","内田博幸","藤田伸二","幸英明","吉田豊","松永幹夫","横山武史","横山和生","角田晃一","坂井瑠星","岩田望来","和田竜二","田中勝春","中舘英二","佐藤哲三","M.デムーロ","C.デムーロ"],"B":["浜中俊","北村友一","三浦皇成","田辺裕信","北村宏司","吉田隼人","藤岡佑介","藤岡康太","秋山真一郎","熊沢重文","小島太","西村淳也","勝浦正樹","松岡正海","石橋脩","小牧太","津村明秀","丹内祐次","渡辺薫彦","酒井学","武幸四郎","鮫島克駿","団野大成","荻野極","斎藤新","佐々木大輔"],"C":["杉原誠人","丸山元気","武士沢友治","藤田菜七子","今村聖奈","田口貫太","須貝尚介","吉村誠之助","大野拓弥","小林美駒","江田照男","古川吉洋","藤懸貴志","河原田菜々","古川奈穂"]};
 // 組み合わせと出現率（合計100%）
 const JCOMBOS=[
   {g:["S","A","B"],w:40},
