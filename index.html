@@ -151,12 +151,15 @@ select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .supportbtn{display:inline-block;padding:9px 18px;border-radius:10px;border:2px solid #d4a017;color:#f6cf5f;font-weight:700;text-decoration:none;background:rgba(212,160,23,.1);line-height:1.2}
 .supportbtn:hover{background:rgba(212,160,23,.22)}
 .supportbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.adbox{width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;overflow:hidden}
-.adbox a{display:block;max-width:100%}
-.adbox a img{max-width:100%;height:auto;display:block}
-.adbox>img[width="1"]{position:absolute}
 .smallmsg{min-height:1.2em;font-size:.85rem;color:var(--sub)}
 .memogrid input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.adbox{width:100%;display:grid;gap:6px;justify-items:center;margin:6px 0}
+.adbox .adlabel{font-size:.7rem;color:var(--sub);letter-spacing:.08em}
+.adlink{display:flex;align-items:center;justify-content:center;width:100%;max-width:500px;min-height:76px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px;-webkit-tap-highlight-color:rgba(255,107,99,.25);touch-action:manipulation}
+.adlink:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.adlink:active{opacity:.85}
+.adlink img.adimg{display:block;width:100%;max-width:468px;height:auto;aspect-ratio:468/60}
+.adpx{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6849310755549538"
      crossorigin="anonymous"></script>
@@ -242,17 +245,14 @@ select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <div id="acemsg" class="smallmsg" role="status" aria-live="polite"></div>
     </div>
   </section>
+  <aside class="adbox" aria-label="広告">
+    <span class="adlabel">PR（広告）</span>
+    <a class="adlink" href="https://px.a8.net/svt/ejp?a8mat=4BILSL+3SCAB6+22QA+5YZ75" rel="nofollow sponsored noopener" target="_blank"><img class="adimg" border="0" width="468" height="60" alt="広告" src="https://www29.a8.net/svt/bgt?aid=261208533229&amp;wid=001&amp;eno=01&amp;mid=s00000009685001003000&amp;mc=1"></a>
+    <img class="adpx" border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BILSL+3SCAB6+22QA+5YZ75" alt="">
+  </aside>
   <div class="hist" id="histbox">
     <div class="hhead"><span>履歴</span></div>
     <div id="hist"></div>
-  </div>
-  <div class="adbox" aria-label="広告">
-    <a href="https://px.a8.net/svt/ejp?a8mat=4BIINV+633JEA+47AY+6DC69" rel="nofollow sponsored noopener" target="_blank"><img border="0" width="728" height="90" alt="広告" src="https://www25.a8.net/svt/bgt?aid=261204475368&wid=001&eno=01&mid=s00000019609001070000&mc=1"></a>
-    <img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BIINV+633JEA+47AY+6DC69" alt="">
-  </div>
-  <div class="adbox" aria-label="広告">
-    <a href="https://px.a8.net/svt/ejp?a8mat=4BILSL+3SCAB6+22QA+5YZ75" rel="nofollow sponsored noopener" target="_blank"><img border="0" width="468" height="60" alt="広告" src="https://www29.a8.net/svt/bgt?aid=261208533229&wid=001&eno=01&mid=s00000009685001003000&mc=1"></a>
-    <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BILSL+3SCAB6+22QA+5YZ75" alt="">
   </div>
 </main>
 <script>
