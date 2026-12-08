@@ -846,9 +846,9 @@ function drawRoster(){
   return cv;
 }
 let lastBlob=null;
-const SHARE_TEXT="俺のお手馬12傑を選んだよ！ #競走馬ドラフト #俺のお手馬12傑";
+const SHARE_TEXT="俺のお手馬12傑を選んだよ！ #競走馬ドラフト #俺のお手馬12傑\n製作：@umazuki_makahk";
 // 共有するゲームのURL
-const SITE_URL="https://makahikichance.github.io/-12-/";
+const SITE_URL="https://makahikichance.github.io";
 const shareUrl=SITE_URL||(/^https?:/.test(location.href)?location.href.split("#")[0]:"");
 const shareBody=()=>SHARE_TEXT+(shareUrl?"\n"+shareUrl:"");
 async function shareImage(){
