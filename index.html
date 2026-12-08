@@ -159,6 +159,9 @@ select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .usage ol{margin:0;padding-left:1.4em}
 .usage li{margin:4px 0}
 .usage a{color:var(--turf);word-break:break-all}
+.plays{width:100%;text-align:center;color:var(--sub);font-size:.8rem;letter-spacing:.04em}
+.plays[hidden]{display:none}
+.plays b{color:var(--ink);font-size:1rem;font-variant-numeric:tabular-nums}
 .usage .plink{margin:8px 0 0;font-size:.8rem}
 .usage a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .adbox{width:100%;display:grid;gap:6px;justify-items:center;margin:6px 0}
@@ -271,6 +274,7 @@ select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     </ol>
     <p class="plink"><a href="privacy.html">プライバシーポリシー</a></p>
   </footer>
+  <div class="plays" id="plays" hidden>総プレイ回数：<b id="playsnum"></b>回</div>
 </main>
 <script>
 const YEARS=[];for(let y=1984;y<=2026;y++)YEARS.push(String(y));
@@ -911,6 +915,21 @@ document.getElementById("openimg").onclick=()=>{
   if(w){w.document.write('<title>俺のお手馬12傑</title><body style="margin:0;background:#eee"><img src="'+img.src+'" style="max-width:100%;display:block;margin:auto">');w.document.close()}
   else document.getElementById("saveimgmsg").textContent="別タブを開けませんでした。表示中の画像を長押し（右クリック）して保存してください";
 };
+// ---- 総プレイ回数（GoatCounterの公開カウンターの合計＝ゲーム画面を開いた回数）----
+(function(){
+  const COUNTER_URL="https://makahikichance.goatcounter.com/counter/TOTAL.json";
+  const OFFSET=0; // 表示する数に足す数（GoatCounterの数字と合わせたいときに調整）
+  const box=document.getElementById("plays"),num=document.getElementById("playsnum");
+  if(!box||!num||typeof fetch!=="function")return;
+  // 自分の閲覧が記録されたあとに取得する。取得できないときは表示しない（誤った数字は出さない）
+  setTimeout(()=>{
+    fetch(COUNTER_URL,{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
+      const n=parseInt(String(j&&j.count).replace(/[^0-9]/g,""),10);
+      if(!isFinite(n))return;
+      num.textContent=(n+OFFSET).toLocaleString("ja-JP");box.hidden=false;
+    }).catch(()=>{});
+  },1500);
+})();
 </script>
 <script data-goatcounter="https://makahikichance.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
