@@ -153,6 +153,13 @@ select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .supportbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .smallmsg{min-height:1.2em;font-size:.85rem;color:var(--sub)}
 .memogrid input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.usage{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:.85rem;line-height:1.8;color:var(--sub)}
+.usage h2{margin:0 0 6px;font-size:.95rem;color:var(--ink)}
+.usage p{margin:0 0 6px}
+.usage ol{margin:0;padding-left:1.4em}
+.usage li{margin:4px 0}
+.usage a{color:var(--turf);word-break:break-all}
+.usage a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .adbox{width:100%;display:grid;gap:6px;justify-items:center;margin:6px 0}
 .adbox .adlabel{font-size:.7rem;color:var(--sub);letter-spacing:.08em}
 .adlink{display:flex;align-items:center;justify-content:center;width:100%;max-width:500px;min-height:76px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px;-webkit-tap-highlight-color:rgba(255,107,99,.25);touch-action:manipulation}
@@ -254,6 +261,14 @@ select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <div class="hhead"><span>履歴</span></div>
     <div id="hist"></div>
   </div>
+  <footer class="usage">
+    <h2>【ご利用について】</h2>
+    <p>このルーレットゲームは、どなたでも自由にお使いいただけます。<br>ただし、実況や動画配信で使用する場合は、以下の2点にご協力をお願いします。</p>
+    <ol>
+      <li>概要欄などに、下記のリンクを貼ってください。<br><a href="https://makahikichance.github.io/" target="_blank" rel="noopener noreferrer">https://makahikichance.github.io/</a></li>
+      <li>製作者　X（旧Twitter）：<a href="https://x.com/umazuki_makahk" target="_blank" rel="noopener noreferrer">＠umazuki_makahk</a>　にひと声おかけください。</li>
+    </ol>
+  </footer>
 </main>
 <script>
 const YEARS=[];for(let y=1984;y<=2026;y++)YEARS.push(String(y));
